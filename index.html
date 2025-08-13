@@ -1,476 +1,564 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Análisis Interactivo: El Futuro del LegalTech en España</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <!-- Chosen Palette: Warm Neutrals -->
-    <!-- Application Structure Plan: The SPA is designed as a narrative journey. It starts with a hero section stating the main thesis (the procedural gap). It then guides the user through the market landscape (with a chart), an interactive comparison of competitors (replacing static tables), a visual explanation of the market gap, and finally presents the proposed solution "Lex-Machina" with its architecture and an interactive roadmap. This structure is chosen to build a compelling argument, making the complex report data more digestible and engaging than a linear document, facilitating user understanding and exploration. -->
-    <!-- Visualization & Content Choices: 
-        1. Market Growth: Report data on market size -> Goal: Inform about market trends -> Viz: Bar Chart -> Interaction: Hover tooltips -> Justification: A bar chart is the clearest way to show growth over time -> Library: Chart.js.
-        2. Competitor Landscape: Report's tables of tools -> Goal: Compare incumbents vs. disruptors -> Viz: Interactive card grid with filters -> Interaction: Clickable buttons to filter the grid -> Justification: More dynamic and engaging than static tables, allows direct comparison -> Method: HTML/CSS/JS.
-        3. Procedural Risk: Report text on legal errors -> Goal: Organize and explain the core problem -> Viz: Visual diagram of the "gap" with interactive cards -> Interaction: Click to reveal details of each error -> Justification: Visually represents the central thesis of the report, making it impactful -> Method: HTML/CSS/JS.
-        4. Solution Roadmap: Report's roadmap text -> Goal: Show the project plan over time -> Viz: Interactive horizontal timeline -> Interaction: Click on phases to expand details -> Justification: A standard and intuitive way to present phased information -> Method: HTML/CSS/JS.
-    -->
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <title>Control de Peso Diario</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F5F5F4; /* stone-100 */
-            color: #292524; /* stone-800 */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
         }
-        .nav-link {
-            transition: color 0.3s ease;
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 30px;
         }
-        .nav-link:hover {
-            color: #0D9488; /* teal-600 */
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
         }
-        .card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        .header h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 600;
         }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
         }
-        .chart-container {
-            position: relative;
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .input-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .input-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
             width: 100%;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-            height: 300px;
-            max-height: 400px;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
         }
-        @media (min-width: 768px) {
-            .chart-container {
-                height: 400px;
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .stats-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #28a745;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .value {
+            color: #333;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-card .unit {
+            color: #999;
+            font-size: 1rem;
+        }
+
+        .chart-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .chart-container {
+            height: 400px;
+            position: relative;
+        }
+
+        .records-section {
+            margin-top: 40px;
+        }
+
+        .records-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .records-table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .records-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .records-table th,
+        .records-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .records-table th {
+            background: #f8f9fa;
+            color: #666;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .records-table td {
+            color: #333;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .delete-btn:hover {
+            background: #c82333;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #999;
+            padding: 40px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 15px;
             }
         }
-        .tab-button.active {
-            background-color: #0D9488; /* teal-600 */
-            color: white;
+
+        .trend-up {
+            color: #dc3545;
         }
-        .roadmap-item.active .roadmap-content {
-            max-height: 500px;
-            opacity: 1;
-            padding-top: 1rem;
-            padding-bottom: 1rem;
+
+        .trend-down {
+            color: #28a745;
+        }
+
+        .trend-neutral {
+            color: #666;
         }
     </style>
 </head>
-<body class="antialiased">
-
-    <!-- Header & Navigation -->
-    <header class="bg-stone-100/80 backdrop-blur-md sticky top-0 z-50 border-b border-stone-200">
-        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="text-2xl font-bold text-stone-800">
-                <span class="text-teal-600">Lex-Machina</span> Análisis
-            </div>
-            <div class="hidden md:flex items-center space-x-8">
-                <a href="#mercado" class="text-stone-600 nav-link font-medium">Mercado</a>
-                <a href="#competidores" class="text-stone-600 nav-link font-medium">Competidores</a>
-                <a href="#oportunidad" class="text-stone-600 nav-link font-medium">La Oportunidad</a>
-                <a href="#solucion" class="text-stone-600 nav-link font-medium">La Solución</a>
-                <a href="#roadmap" class="text-stone-600 nav-link font-medium">Roadmap</a>
-            </div>
-            <button id="mobile-menu-button" class="md:hidden text-stone-700 focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
-        </nav>
-        <div id="mobile-menu" class="hidden md:hidden">
-            <a href="#mercado" class="block py-2 px-6 text-sm text-stone-600 hover:bg-stone-200">Mercado</a>
-            <a href="#competidores" class="block py-2 px-6 text-sm text-stone-600 hover:bg-stone-200">Competidores</a>
-            <a href="#oportunidad" class="block py-2 px-6 text-sm text-stone-600 hover:bg-stone-200">La Oportunidad</a>
-            <a href="#solucion" class="block py-2 px-6 text-sm text-stone-600 hover:bg-stone-200">La Solución</a>
-            <a href="#roadmap" class="block py-2 px-6 text-sm text-stone-600 hover:bg-stone-200">Roadmap</a>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Control de Peso Diario</h1>
+            <p>Registra tu peso diariamente y observa tu evolución</p>
         </div>
-    </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero" class="py-20 md:py-32 bg-white">
-            <div class="container mx-auto px-6 text-center">
-                <h1 class="text-4xl md:text-6xl font-extrabold text-stone-800 leading-tight">
-                    El "Talón de Aquiles" del Litigio:
-                    <span class="block text-teal-600">El Riesgo Procesal Oculto.</span>
-                </h1>
-                <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-stone-600">
-                    El mercado LegalTech español está maduro, pero ignora una laguna crítica: la asistencia estratégica en derecho procesal. Analizamos cómo las herramientas actuales dejan a los abogados solos ante el riesgo de perder pleitos por errores de forma, y presentamos una solución de IA para cerrar esta brecha.
-                </p>
-                <div class="mt-10">
-                    <a href="#oportunidad" class="bg-teal-600 text-white font-bold py-3 px-8 rounded-full hover:bg-teal-700 transition-colors text-lg">
-                        Descubrir la Oportunidad
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Market Landscape -->
-        <section id="mercado" class="py-20 md:py-28">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-stone-800">Un Mercado en Plena Transformación</h2>
-                    <p class="mt-4 max-w-2xl mx-auto text-lg text-stone-600">
-                        El sector LegalTech en España está en auge, impulsado por la IA y la necesidad de eficiencia. Esta sección explora las cifras de crecimiento y las categorías de herramientas que definen el ecosistema actual.
-                    </p>
-                </div>
-                <div class="bg-white p-6 md:p-10 rounded-2xl shadow-lg">
-                    <h3 class="text-2xl font-bold text-center text-stone-800 mb-2">Proyección de Crecimiento del Mercado LegalTech Global</h3>
-                    <p class="text-center text-stone-500 mb-8">(en miles de millones de USD)</p>
-                    <div class="chart-container">
-                        <canvas id="marketGrowthChart"></canvas>
+        <div class="main-content">
+            <div class="input-section">
+                <h2>Registro Diario</h2>
+                <form id="weightForm">
+                    <div class="form-group">
+                        <label for="date">Fecha:</label>
+                        <input type="date" id="date" name="date" required>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Competitors -->
-        <section id="competidores" class="py-20 md:py-28 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-stone-800">El Ecosistema Competitivo: Incumbentes vs. Disruptores</h2>
-                    <p class="mt-4 max-w-3xl mx-auto text-lg text-stone-600">
-                        El mercado español se divide en dos grandes grupos: los gigantes editoriales consolidados con soluciones integrales, y las startups ágiles enfocadas en nichos específicos. Explore interactivamente los actores clave de cada bando.
-                    </p>
-                </div>
-
-                <div class="flex justify-center mb-10 space-x-2 md:space-x-4 bg-stone-100 p-2 rounded-full">
-                    <button class="tab-button active w-full md:w-auto text-sm md:text-base font-medium py-3 px-6 rounded-full transition-colors" data-filter="incumbentes">
-                        👑 Incumbentes Consolidados
-                    </button>
-                    <button class="tab-button w-full md:w-auto text-sm md:text-base font-medium py-3 px-6 rounded-full transition-colors" data-filter="disruptores">
-                        🚀 Disruptores de Nicho
-                    </button>
-                </div>
-
-                <div id="competitors-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Competitor cards will be injected here by JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- The Opportunity -->
-        <section id="oportunidad" class="py-20 md:py-28">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-stone-800">La Laguna de Mercado: El "Copiloto" Procesal Inexistente</h2>
-                    <p class="mt-4 max-w-3xl mx-auto text-lg text-stone-600">
-                        Las herramientas actuales son excelentes para la gestión (el "cuándo") o la investigación (el "porqué"), pero ninguna aborda la estrategia procesal (el "cómo"). Esta es la brecha donde reside la verdadera oportunidad.
-                    </p>
-                </div>
-
-                <div class="flex flex-col lg:flex-row items-center justify-center gap-8">
-                    <!-- What tools DO -->
-                    <div class="w-full lg:w-1/3 text-center p-6">
-                        <div class="bg-teal-500 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 text-3xl">✓</div>
-                        <h3 class="text-xl font-bold mb-2">Lo que SÍ hacen las herramientas</h3>
-                        <p class="text-stone-600">Gestionan plazos como agendas, buscan jurisprudencia como bibliotecas y automatizan tareas repetitivas.</p>
-                        <ul class="mt-4 text-left space-y-2 list-disc list-inside text-stone-600">
-                            <li>Gestión Operativa</li>
-                            <li>Investigación de Fondo</li>
-                            <li>Automatización de Documentos</li>
-                        </ul>
+                    <div class="form-group">
+                        <label for="weight">Peso (kg):</label>
+                        <input type="number" id="weight" name="weight" step="0.1" min="30" max="300" required>
                     </div>
-
-                    <!-- The GAP -->
-                    <div class="w-full lg:w-1/3 text-center p-6">
-                         <div class="bg-red-500 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 text-3xl font-bold">!</div>
-                        <h3 class="text-xl font-bold mb-2 text-red-600">El RIESGO PROCESAL</h3>
-                        <p class="text-stone-600">La brecha estratégica donde ocurren los errores de forma que cuestan pleitos.</p>
-                         <div class="mt-4 space-y-3">
-                            <div class="bg-red-50 border border-red-200 p-3 rounded-lg text-left">
-                                <h4 class="font-bold text-red-700">Extemporaneidad</h4>
-                                <p class="text-sm text-red-600">Presentar escritos fuera de plazo.</p>
-                            </div>
-                            <div class="bg-red-50 border border-red-200 p-3 rounded-lg text-left">
-                                <h4 class="font-bold text-red-700">Defectos de Forma</h4>
-                                <p class="text-sm text-red-600">Omitir requisitos formales en recursos.</p>
-                            </div>
-                         </div>
+                    <div class="form-group">
+                        <label for="notes">Notas (opcional):</label>
+                        <input type="text" id="notes" name="notes" placeholder="Ej: Después del entrenamiento...">
                     </div>
+                    <button type="submit" class="btn-primary">Registrar Peso</button>
+                </form>
+            </div>
 
-                    <!-- What tools DON'T do -->
-                    <div class="w-full lg:w-1/3 text-center p-6">
-                        <div class="bg-stone-400 text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4 text-3xl">✗</div>
-                        <h3 class="text-xl font-bold mb-2">Lo que NO hacen</h3>
-                        <p class="text-stone-600">Actuar como un estratega que analiza el contexto del caso y ofrece recomendaciones proactivas.</p>
-                        <ul class="mt-4 text-left space-y-2 list-disc list-inside text-stone-600">
-                            <li>Análisis contextual del expediente</li>
-                            <li>Asesoramiento táctico proactivo</li>
-                            <li>Vigilancia de riesgos de inadmisión</li>
-                        </ul>
+            <div class="stats-section">
+                <h2>Estadísticas</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Peso Actual</h3>
+                        <div class="value" id="currentWeight">--</div>
+                        <div class="unit">kg</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Peso Inicial</h3>
+                        <div class="value" id="initialWeight">--</div>
+                        <div class="unit">kg</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Cambio Total</h3>
+                        <div class="value" id="totalChange">--</div>
+                        <div class="unit">kg</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Registros</h3>
+                        <div class="value" id="totalRecords">0</div>
+                        <div class="unit">días</div>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- The Solution -->
-        <section id="solucion" class="py-20 md:py-28 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-stone-800">La Solución: Asistente Procesal IA "Lex-Machina"</h2>
-                    <p class="mt-4 max-w-3xl mx-auto text-lg text-stone-600">
-                        Proponemos una nueva categoría de herramienta: un copiloto de IA que reduce el riesgo procesal mediante un análisis contextual y proactivo. No reemplaza al abogado, aumenta su capacidad estratégica.
-                    </p>
-                </div>
-
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <h3 class="text-2xl font-bold mb-6">Funcionalidades Clave</h3>
-                        <div class="space-y-6">
-                            <div class="flex items-start space-x-4">
-                                <div class="flex-shrink-0 bg-teal-100 text-teal-600 rounded-full h-10 w-10 flex items-center justify-center font-bold">1</div>
-                                <div>
-                                    <h4 class="font-bold text-lg">Análisis Contextual del Expediente</h4>
-                                    <p class="text-stone-600">Ingesta y análisis semántico de todos los documentos para crear una línea de tiempo interactiva del caso.</p>
-                                </div>
-                            </div>
-                             <div class="flex items-start space-x-4">
-                                <div class="flex-shrink-0 bg-teal-100 text-teal-600 rounded-full h-10 w-10 flex items-center justify-center font-bold">2</div>
-                                <div>
-                                    <h4 class="font-bold text-lg">Asesoramiento Procesal Proactivo</h4>
-                                    <p class="text-stone-600">Genera checklists dinámicos, sugiere próximos pasos y alerta sobre plazos con base legal.</p>
-                                </div>
-                            </div>
-                             <div class="flex items-start space-x-4">
-                                <div class="flex-shrink-0 bg-teal-100 text-teal-600 rounded-full h-10 w-10 flex items-center justify-center font-bold">3</div>
-                                <div>
-                                    <h4 class="font-bold text-lg">Vigilancia de Riesgos de Inadmisión</h4>
-                                    <p class="text-stone-600">Escanea borradores de escritos para detectar posibles defectos formales antes de su presentación.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-stone-50 p-8 rounded-2xl border border-stone-200">
-                        <h3 class="text-2xl font-bold mb-6 text-center">Arquitectura de IA Híbrida</h3>
-                        <div class="space-y-4">
-                            <div class="text-center">
-                                <div class="p-4 bg-white rounded-lg shadow-md">
-                                    <p class="font-bold text-teal-700">Motor NLP/LLM</p>
-                                    <p class="text-sm text-stone-600">Para entender el lenguaje de los documentos</p>
-                                </div>
-                                <div class="text-2xl my-2 text-stone-400">+</div>
-                                <div class="p-4 bg-white rounded-lg shadow-md">
-                                    <p class="font-bold text-teal-700">Motor de Reglas</p>
-                                    <p class="text-sm text-stone-600">Para aplicar la lógica estricta de las leyes procesales</p>
-                                </div>
-                                <div class="text-2xl my-2 text-stone-400">+</div>
-                                <div class="p-4 bg-white rounded-lg shadow-md">
-                                    <p class="font-bold text-teal-700">Grafo de Conocimiento</p>
-                                    <p class="text-sm text-stone-600">Para conectar conceptos y ofrecer IA explicable</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Roadmap -->
-        <section id="roadmap" class="py-20 md:py-28">
-            <div class="container mx-auto px-6">
-                <div class="text-center mb-16">
-                    <h2 class="text-3xl md:text-4xl font-bold text-stone-800">Hoja de Ruta Estratégica</h2>
-                    <p class="mt-4 max-w-3xl mx-auto text-lg text-stone-600">
-                        Proponemos un desarrollo iterativo y enfocado para validar el modelo y crecer de forma sostenible. Haga clic en cada fase para ver los detalles.
-                    </p>
-                </div>
-
-                <div class="w-full max-w-4xl mx-auto">
-                    <div class="relative">
-                        <!-- The line -->
-                        <div class="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-stone-300" aria-hidden="true"></div>
-                        
-                        <div id="roadmap-container" class="space-y-12">
-                            <!-- Roadmap items will be injected here by JS -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="bg-stone-800 text-white">
-        <div class="container mx-auto px-6 py-12 text-center">
-            <p class="text-stone-300">Análisis Interactivo basado en el informe "El Asistente Procesal Inteligente".</p>
-            <p class="text-sm text-stone-400 mt-2">Diseñado para transformar datos en conocimiento accionable.</p>
         </div>
-    </footer>
 
+        <div class="chart-section">
+            <h2>Evolución del Peso</h2>
+            <div class="chart-container">
+                <canvas id="weightChart"></canvas>
+            </div>
+        </div>
+
+        <div class="records-section">
+            <h2>Historial de Registros</h2>
+            <div class="records-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Peso</th>
+                            <th>Cambio</th>
+                            <th>Notas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsTable">
+                        <tr>
+                            <td colspan="5" class="no-data">No hay registros aún. ¡Agrega tu primer peso!</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            // Mobile Menu
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
+        class WeightTracker {
+            constructor() {
+                this.weights = JSON.parse(localStorage.getItem('weightData')) || [];
+                this.chart = null;
+                this.initializeChart();
+                this.updateUI();
+                this.bindEvents();
+                this.setTodayDate();
+            }
 
-            // Market Growth Chart
-            const marketGrowthCtx = document.getElementById('marketGrowthChart').getContext('2d');
-            new Chart(marketGrowthCtx, {
-                type: 'bar',
-                data: {
-                    labels: ['2023', '2032 (Proyección)'],
-                    datasets: [{
-                        label: 'Valor de Mercado (miles de millones USD)',
-                        data: [27.8, 56.7],
-                        backgroundColor: [
-                            'rgba(20, 184, 166, 0.2)', // teal-500
-                            'rgba(13, 148, 136, 0.2)'  // teal-600
-                        ],
-                        borderColor: [
-                            'rgb(20, 184, 166)',
-                            'rgb(13, 148, 136)'
-                        ],
-                        borderWidth: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            title: {
-                                display: true,
-                                text: 'Miles de Millones de USD'
-                            }
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    let label = context.dataset.label || '';
-                                    if (label) {
-                                        label += ': ';
-                                    }
-                                    if (context.parsed.y !== null) {
-                                        label += new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'USD' }).format(context.parsed.y) + 'B';
-                                    }
-                                    return label;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
+            setTodayDate() {
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('date').value = today;
+            }
 
-            // Competitors
-            const competitorsData = {
-                incumbentes: [
-                    { name: 'Aranzadi Fusión (Thomson Reuters)', desc: 'Ecosistema integrado de gestión y conocimiento jurídico para despachos medianos y grandes.', ia: 'K+: Extracción de hitos y plazos.' },
-                    { name: 'Lex-On (Lefebvre)', desc: 'Integra la gestión con el conocimiento experto de los Mementos.', ia: 'DocsIA: Análisis y clasificación de documentos.' },
-                    { name: 'Kleos (Wolters Kluwer)', desc: 'Solución en la nube con foco en movilidad y colaboración.', ia: 'Gestión de plazos y automatización.' },
-                    { name: 'Clio', desc: 'Líder global con UX superior, integraciones y portal de cliente.', ia: 'Resumen de documentos y borradores.' }
-                ],
-                disruptores: [
-                    { name: 'Signaturit', desc: 'Líder en firma electrónica y transacciones digitales seguras.', ia: 'N/A (Foco en transacciones)' },
-                    { name: 'Councilbox', desc: 'Especializada en la celebración de juntas telemáticas con validez legal.', ia: 'N/A (Foco en reuniones)' },
-                    { name: 'Reclamador.es', desc: 'Plataforma B2C para la gestión masiva de reclamaciones de consumo.', ia: 'Automatización de reclamaciones.' },
-                    { name: 'Parallel', desc: 'Herramienta de nicho para automatización de procesos de compliance (KYC/AML).', ia: 'Automatización de compliance.' }
-                ]
-            };
-
-            const competitorsGrid = document.getElementById('competitors-grid');
-            const tabButtons = document.querySelectorAll('.tab-button');
-
-            function renderCompetitors(filter) {
-                competitorsGrid.innerHTML = '';
-                competitorsData[filter].forEach(comp => {
-                    const card = document.createElement('div');
-                    card.className = 'card bg-white p-6 rounded-xl border border-stone-200';
-                    card.innerHTML = `
-                        <h4 class="font-bold text-lg text-stone-800">${comp.name}</h4>
-                        <p class="text-stone-600 mt-2 text-sm">${comp.desc}</p>
-                        <div class="mt-4 pt-4 border-t border-stone-200">
-                            <p class="text-xs font-semibold text-teal-700">Capacidad IA Clave</p>
-                            <p class="text-sm text-stone-500">${comp.ia}</p>
-                        </div>
-                    `;
-                    competitorsGrid.appendChild(card);
+            bindEvents() {
+                document.getElementById('weightForm').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.addWeight();
                 });
             }
 
-            tabButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    tabButtons.forEach(btn => btn.classList.remove('active'));
-                    button.classList.add('active');
-                    renderCompetitors(button.dataset.filter);
-                });
-            });
+            addWeight() {
+                const date = document.getElementById('date').value;
+                const weight = parseFloat(document.getElementById('weight').value);
+                const notes = document.getElementById('notes').value;
 
-            renderCompetitors('incumbentes');
-
-            // Roadmap
-            const roadmapData = [
-                { phase: 'Fase 1: MVP', duration: '6 Meses', title: 'Validación del Modelo', content: 'Enfoque en un único orden (Civil) y un procedimiento de alto riesgo: el <strong>recurso de apelación</strong>. Implementación de funcionalidades básicas de ingesta, identificación de fase y generación de checklists de requisitos formales y plazos.' },
-                { phase: 'Fase 2: Expansión', duration: '12 Meses', title: 'Ampliación de Cobertura', content: 'Ampliar la cobertura a todo el procedimiento ordinario civil. Introducir integraciones con calendarios (Outlook, Google) y añadir la generación de borradores de escritos de trámite sencillos.' },
-                { phase: 'Fase 3: Crecimiento', duration: '18+ Meses', title: 'Liderazgo de Nicho', content: 'Expansión a otros órdenes (Contencioso-Administrativo, Social). Desarrollo de una API para integración con plataformas de gestión y lanzamiento del módulo de "Inteligencia Procesal" con estadísticas de riesgo.' }
-            ];
-
-            const roadmapContainer = document.getElementById('roadmap-container');
-            roadmapData.forEach((item, index) => {
-                const isEven = index % 2 === 0;
-                const roadmapItem = document.createElement('div');
-                roadmapItem.className = `roadmap-item relative ${isEven ? 'lg:pr-8' : 'lg:pl-8'} lg:w-1/2 ${isEven ? 'lg:ml-auto' : ''}`;
-                
-                const dotClass = isEven ? 'lg:right-0 lg:-translate-y-1/2 lg:translate-x-1/2' : 'lg:left-0 lg:-translate-y-1/2 lg:-translate-x-1/2';
-
-                roadmapItem.innerHTML = `
-                    <div class="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 border-teal-600 ${isEven ? 'right-0 translate-x-1/2' : 'left-0 -translate-x-1/2'} lg:hidden"></div>
-                    <div class="hidden lg:block absolute top-1/2 w-4 h-4 rounded-full bg-white border-2 border-teal-600 ${dotClass}"></div>
-                    <div class="cursor-pointer bg-white p-6 rounded-lg shadow-md border border-stone-200 hover:border-teal-500 transition-colors">
-                        <div class="flex justify-between items-center">
-                            <div>
-                                <p class="text-sm font-semibold text-teal-600">${item.phase} (${item.duration})</p>
-                                <h4 class="text-xl font-bold text-stone-800">${item.title}</h4>
-                            </div>
-                            <div class="text-teal-500 transform transition-transform">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                            </div>
-                        </div>
-                        <div class="roadmap-content overflow-hidden max-h-0 opacity-0 transition-all duration-500 ease-in-out">
-                            <p class="text-stone-600">${item.content}</p>
-                        </div>
-                    </div>
-                `;
-                roadmapContainer.appendChild(roadmapItem);
-            });
-            
-            roadmapContainer.addEventListener('click', (e) => {
-                const header = e.target.closest('.cursor-pointer');
-                if (header) {
-                    const item = header.parentElement;
-                    const icon = header.querySelector('svg');
-                    
-                    // Close other items
-                    document.querySelectorAll('.roadmap-item.active').forEach(activeItem => {
-                        if (activeItem !== item) {
-                            activeItem.classList.remove('active');
-                            activeItem.querySelector('svg').style.transform = 'rotate(0deg)';
-                        }
-                    });
-
-                    item.classList.toggle('active');
-                    if (item.classList.contains('active')) {
-                        icon.style.transform = 'rotate(180deg)';
-                    } else {
-                        icon.style.transform = 'rotate(0deg)';
-                    }
+                if (!date || !weight) {
+                    alert('Por favor, completa la fecha y el peso.');
+                    return;
                 }
-            });
 
-        });
+                // Verificar si ya existe un registro para esta fecha
+                const existingIndex = this.weights.findIndex(w => w.date === date);
+                
+                if (existingIndex !== -1) {
+                    if (confirm('Ya existe un registro para esta fecha. ¿Deseas actualizarlo?')) {
+                        this.weights[existingIndex] = { date, weight, notes, timestamp: Date.now() };
+                    } else {
+                        return;
+                    }
+                } else {
+                    this.weights.push({ date, weight, notes, timestamp: Date.now() });
+                }
+
+                // Ordenar por fecha
+                this.weights.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                this.saveData();
+                this.updateUI();
+                this.clearForm();
+            }
+
+            deleteWeight(index) {
+                if (confirm('¿Estás seguro de que deseas eliminar este registro?')) {
+                    this.weights.splice(index, 1);
+                    this.saveData();
+                    this.updateUI();
+                }
+            }
+
+            clearForm() {
+                document.getElementById('weight').value = '';
+                document.getElementById('notes').value = '';
+                this.setTodayDate();
+            }
+
+            saveData() {
+                localStorage.setItem('weightData', JSON.stringify(this.weights));
+            }
+
+            updateUI() {
+                this.updateStats();
+                this.updateChart();
+                this.updateTable();
+            }
+
+            updateStats() {
+                const totalRecords = this.weights.length;
+                document.getElementById('totalRecords').textContent = totalRecords;
+
+                if (totalRecords === 0) {
+                    document.getElementById('currentWeight').textContent = '--';
+                    document.getElementById('initialWeight').textContent = '--';
+                    document.getElementById('totalChange').textContent = '--';
+                    return;
+                }
+
+                const currentWeight = this.weights[totalRecords - 1].weight;
+                const initialWeight = this.weights[0].weight;
+                const totalChange = currentWeight - initialWeight;
+
+                document.getElementById('currentWeight').textContent = currentWeight.toFixed(1);
+                document.getElementById('initialWeight').textContent = initialWeight.toFixed(1);
+                
+                const changeElement = document.getElementById('totalChange');
+                changeElement.textContent = (totalChange >= 0 ? '+' : '') + totalChange.toFixed(1);
+                changeElement.className = totalChange > 0 ? 'value trend-up' : 
+                                         totalChange < 0 ? 'value trend-down' : 'value trend-neutral';
+            }
+
+            updateTable() {
+                const tbody = document.getElementById('recordsTable');
+                
+                if (this.weights.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" class="no-data">No hay registros aún. ¡Agrega tu primer peso!</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = this.weights.map((weight, index) => {
+                    const change = index > 0 ? weight.weight - this.weights[index - 1].weight : 0;
+                    const changeClass = change > 0 ? 'trend-up' : change < 0 ? 'trend-down' : 'trend-neutral';
+                    const changeText = index > 0 ? (change >= 0 ? '+' : '') + change.toFixed(1) + ' kg' : '--';
+                    
+                    return `
+                        <tr>
+                            <td>${new Date(weight.date).toLocaleDateString('es-ES')}</td>
+                            <td>${weight.weight.toFixed(1)} kg</td>
+                            <td class="${changeClass}">${changeText}</td>
+                            <td>${weight.notes || '--'}</td>
+                            <td>
+                                <button class="delete-btn" onclick="tracker.deleteWeight(${index})">
+                                    Eliminar
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).reverse().join('');
+            }
+
+            initializeChart() {
+                const ctx = document.getElementById('weightChart').getContext('2d');
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Peso (kg)',
+                            data: [],
+                            borderColor: '#667eea',
+                            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.4,
+                            pointBackgroundColor: '#667eea',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 6,
+                            pointHoverRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.1)'
+                                },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + ' kg';
+                                    }
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.1)'
+                                }
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        }
+                    }
+                });
+            }
+
+            updateChart() {
+                if (this.weights.length === 0) {
+                    this.chart.data.labels = [];
+                    this.chart.data.datasets[0].data = [];
+                    this.chart.update();
+                    return;
+                }
+
+                const labels = this.weights.map(w => new Date(w.date).toLocaleDateString('es-ES', { 
+                    day: '2-digit', 
+                    month: '2-digit' 
+                }));
+                const data = this.weights.map(w => w.weight);
+
+                this.chart.data.labels = labels;
+                this.chart.data.datasets[0].data = data;
+                this.chart.update();
+            }
+        }
+
+        // Inicializar la aplicación
+        const tracker = new WeightTracker();
     </script>
 </body>
 </html>
